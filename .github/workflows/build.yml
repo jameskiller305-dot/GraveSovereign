@@ -20,10 +20,21 @@ jobs:
         with:
           gradle-version: current
 
+      - name: Locate project
+        id: proj
+        run: |
+          f=$(find . -name settings.gradle.kts -not -path './.git/*' | head -n 1)
+          if [ -z "$f" ]; then
+            echo "No settings.gradle.kts found in the repo. Upload the project files."
+            exit 1
+          fi
+          echo "dir=$(dirname "$f")" >> "$GITHUB_OUTPUT"
+
       - name: Build plugin jar
+        working-directory: ${{ steps.proj.outputs.dir }}
         run: gradle build --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
           name: GraveSovereign-jar
-          path: build/libs/*.jar
+          path: ${{ steps.proj.outputs.dir }}/build/libs/*.jar
