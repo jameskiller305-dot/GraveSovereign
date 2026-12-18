@@ -1,0 +1,34 @@
+# Grave Sovereign configuration (run /gravesovereign reload after editing)
+
+item:
+  unbreakable: false
+
+# Who the abilities and knights can affect
+affect-players: true          # PvP: wave hits players and knights attack players
+affect-passive-mobs: false    # animals, villagers, etc. (hostile mobs are always affected)
+
+# Passive - King's Curse
+passive:
+  wither-seconds: 2           # Wither I on every hit
+  hits-per-charge: 3          # successful hits needed for 1 Soul Charge (max 5)
+
+# Ability - Royal Execution (right-click)
+royal-execution:
+  cooldown-seconds: 25
+  range: 4.0                  # how far in front of you the sword slams
+  radius: 10.0                # size of the soul wave
+  base-damage: 8.0            # half-hearts (8 = 4 hearts)
+  damage-per-charge: 3.0      # extra damage per Soul Charge consumed
+  wither-seconds: 3           # Wither II
+  pull-strength: 1.0
+
+# Ultimate - Rise of the Fallen (sneak + right-click)
+rise-of-the-fallen:
+  cooldown-seconds: 90
+  duration-seconds: 12
+  knights: 4
+  knight-health: 60.0
+  knight-damage: 9.0
+  knight-speed: 0.32
+  explosion-radius: 5.0
+  explosion-damage: 12.0

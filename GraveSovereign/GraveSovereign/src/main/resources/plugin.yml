@@ -1,0 +1,15 @@
+name: GraveSovereign
+version: '1.0.0'
+main: dev.gravesovereign.GraveSovereignPlugin
+api-version: '26.3'
+description: The Grave Sovereign - a netherite sword of undead royalty and necromancy.
+commands:
+  gravesovereign:
+    description: Grave Sovereign admin command
+    usage: /<command> <give|reload|reset> [player]
+    aliases: [gsovereign]
+    permission: gravesovereign.admin
+permissions:
+  gravesovereign.admin:
+    description: Give the Grave Sovereign, reload config, reset cooldowns
+    default: op
